@@ -46,7 +46,7 @@ function Navigation() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
       
-      const sections = ['hero', 'about', 'certifications', 'skills', 'projects', 'hackathons', 'education', 'contact'];
+      const sections = ['hero', 'about', 'experience', 'certifications', 'skills', 'projects', 'education', 'other-experiences', 'contact'];
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
@@ -66,11 +66,12 @@ function Navigation() {
   const navLinks = [
     { href: '#hero', label: 'Home' },
     { href: '#about', label: 'About' },
+    { href: '#experience', label: 'Experience' },
     { href: '#certifications', label: 'Certs' },
     { href: '#skills', label: 'Skills' },
     { href: '#projects', label: 'Projects' },
-    { href: '#hackathons', label: 'Experience' },
     { href: '#education', label: 'Education' },
+    { href: '#other-experiences', label: 'Other' },
     { href: '#contact', label: 'Contact' },
   ];
 
@@ -308,11 +309,11 @@ function AboutSection() {
             className="bg-[#1a1a1a] border border-gray-800 rounded-2xl p-6 sm:p-8 lg:p-12 gradient-border"
           >
             <p className="text-base sm:text-lg text-gray-300 leading-relaxed mb-4 sm:mb-6">
-              Third-year CSE student passionate about <span className="text-[#00ff41] font-semibold">offensive security</span> and <span className="text-[#00d9ff] font-semibold">AI safety</span>. Certified eJPT with hands-on experience in <span className="text-[#00d9ff] font-semibold">penetration testing</span> and CTF competitions.
+              Third-year CSE student passionate about <span className="text-[#00ff41] font-semibold">offensive security</span> and <span className="text-[#00d9ff] font-semibold">AI safety</span>. Certified eJPT with hands-on experience in <span className="text-[#00d9ff] font-semibold">penetration testing</span> and CTF competitions, plus a cybersecurity internship at <span className="text-[#00ff41] font-semibold">SafeTech AI</span> performing VAPT, API testing and security audits for clients.
             </p>
 
             <p className="text-base sm:text-lg text-gray-300 leading-relaxed mb-4 sm:mb-6">
-              Developed open-source security tools including <span className="text-[#00ff41] font-semibold">Guardbound</span> (Neural Barrier Function for LLM safety) and <span className="text-[#00ff41] font-semibold">Aegis</span> (red-teaming framework for LLM guardrails). Active researcher in adversarial AI with published work on jailbreak detection.
+              Developed open-source security tools including <span className="text-[#00ff41] font-semibold">Guardbound</span> (Neural Barrier Function for LLM safety). Active researcher in adversarial AI with published work on jailbreak detection.
             </p>
 
             <p className="text-base sm:text-lg text-gray-300 leading-relaxed mb-6 sm:mb-8">
@@ -353,10 +354,10 @@ function SkillsSection() {
   const skills = [
     { title: 'Web Application Security', icon: Globe, color: '#00ff41', skills: ['SQL Injection', 'XSS', 'CSRF', 'SSRF', 'OWASP Top 10', 'Web Pentesting'] },
     { title: 'Network Security', icon: Network, color: '#00d9ff', skills: ['Port Scanning', 'Enumeration', 'Exploitation', 'Privilege Escalation', 'Packet Analysis', 'MITM'] },
-    { title: 'Offensive Security', icon: Bug, color: '#ff3864', skills: ['OSINT', 'Vulnerability Assessment', 'Penetration Testing', 'Reporting', 'Steganography', 'CTFs'] },
+    { title: 'Offensive Security', icon: Bug, color: '#ff3864', skills: ['OSINT', 'Vulnerability Assessment', 'Penetration Testing', 'Reporting', 'Steganography', 'Assessment Methodologies', 'CTFs'] },
     { title: 'Security Tools', icon: Shield, color: '#00ff41', skills: ['Nmap', 'Wireshark', 'Metasploit', 'SQLMap', 'Burp Suite', 'GoBuster', 'Mimikatz'] },
-    { title: 'Programming & Scripting', icon: Code, color: '#00d9ff', skills: ['Python', 'C', 'Bash', 'Linux', 'Windows'] },
-    { title: 'Machine Learning & AI', icon: Cpu, color: '#ff3864', skills: ['Scikit-learn', 'PyTorch', 'Deep Learning', 'AI Security'] }
+    { title: 'Programming & Scripting', icon: Code, color: '#00d9ff', skills: ['Python', 'C', 'C++', 'Bash', 'Linux', 'Windows'] },
+    { title: 'Machine Learning & AI', icon: Cpu, color: '#ff3864', skills: ['Scikit-learn', 'PyTorch', 'Keras', 'Machine Learning', 'Deep Learning', 'AI Security'] }
   ];
 
   return (
@@ -434,13 +435,6 @@ function ProjectsSection() {
       typeColor: '#00ff41',
       description: 'Developed a control-theoretic Q-filter using Neural Barrier Functions to proactively filter harmful multi-turn LLM queries. Trained dynamics models and safety predictor on attack datasets; reduced attack success rate while preserving model utility.',
       githubUrl: 'https://github.com/Hemanth-G48/Guardbound'
-    },
-    {
-      title: 'Aegis',
-      type: 'AI Security Tool',
-      typeColor: '#00d9ff',
-      description: 'Built an AI-powered red-teaming tool with trust-vector-driven state machine for evaluating LLM safety. Implemented 4 drift strategies and dual-judge architecture for systematic guardrail testing.',
-      githubUrl: 'https://github.com/Hemanth-G48/Aegis'
     },
     {
       title: 'Cortex',
@@ -590,43 +584,57 @@ function ProjectsSection() {
   );
 }
 
-// Hackathons Section
-function HackathonsSection() {
-  const experiences = [
+// Experience data
+const experiences = [
     {
-      name: 'Cybersecurity Domain Core Member',
-      organization: 'Google Developer Groups (GDG) - IIIT Sri City',
+      name: 'Cybersecurity Analyst',
+      organization: 'SafeTech AI',
+      date: 'Sep 2026 - Nov 2026',
+      location: 'Remote',
+      description: 'Worked on real-world client projects, performing security audits and API testing.',
+      achievements: ['Carried out web application penetration testing and VAPT', 'Wrote detailed VAPT reports with findings and remediation steps', 'Held client meetings to present findings and coordinate remediation'],
+      technologies: ['VAPT', 'API Testing', 'Security Audits', 'Reporting'],
+      status: 'completed'
+    }
+];
+
+const otherExperiences = [
+    {
+      name: 'Member & Lead',
+      organization: 'GDG (Member), IOTA (Domain Lead), Enigma (Member)',
       date: 'Jun 2025 - Present',
       location: 'IIIT Sri City',
-      description: 'Mentoring students in the domain of cybersecurity through sessions and workshops. Developing Capture-the-Flag (CTF) challenges.',
-      achievements: ['Mentoring students in cybersecurity through sessions and workshops', 'Developing Capture-the-Flag (CTF) challenges'],
-      technologies: ['Cybersecurity', 'CTF Development', 'Mentoring'],
-      status: 'active'
-    },
-    {
-      name: 'Cybersecurity Domain Core Member',
-      organization: 'IOTA - IIIT Sri City',
-      date: 'Jun 2025 - Present',
-      location: 'IIIT Sri City',
-      description: 'Conducted a technical session on steganography and cybersecurity applications. Contributing to cybersecurity initiatives, workshops, and collaborative technical projects within the club.',
-      achievements: ['Conducted a technical session on steganography and cybersecurity applications', 'Contributing to cybersecurity initiatives, workshops, and collaborative technical projects'],
-      technologies: ['Steganography', 'Cybersecurity', 'Technical Sessions'],
+      description: 'Trained junior members in technical sessions on cybersecurity, CTF challenges, and steganography.',
+      achievements: ['Trained junior members in technical sessions', 'Covered cybersecurity, CTF challenges, and steganography'],
+      technologies: ['Cybersecurity', 'CTF', 'Steganography', 'Mentoring'],
       status: 'active'
     },
     {
       name: 'Pycon 2025 India Attendee',
-      organization: 'GDG',
+      organization: 'PyCon India',
       date: '2025',
       location: 'India',
-      description: 'Gained exposure to Python ecosystem trends, open-source development, and industry best practices. Participated in technical talks, networking sessions, and workshops focused on Python, AI/ML, cybersecurity, and software engineering.',
-      achievements: ['Gained exposure to Python ecosystem trends and open-source development', 'Participated in workshops on Python, AI/ML, cybersecurity, and software engineering'],
-      technologies: ['Python', 'AI/ML', 'Open Source'],
+      description: 'Explored Python ecosystem trends, AI/ML advancements, and cybersecurity innovations through talks and workshops.',
+      achievements: ['Attended talks and workshops on Python, AI/ML, and cybersecurity'],
+      technologies: ['Python', 'AI/ML', 'Cybersecurity'],
+      status: 'completed'
+    },
+    {
+      name: "Abhisarga'26 Member",
+      organization: 'IIIT Sri City',
+      date: '2026',
+      location: 'IIIT Sri City',
+      description: 'Supported event operations, guest coordination, and participant logistics for the college fest.',
+      achievements: ['Supported event operations and guest coordination', 'Handled participant logistics'],
+      technologies: ['Event Operations', 'Coordination'],
       status: 'completed'
     }
-  ];
+];
 
+// Shared by Experience and Other Experiences
+function ExperienceSection({ id, title, subtitle, items }: { id: string; title: string; subtitle: string; items: typeof experiences }) {
   return (
-    <section id="hackathons" className="py-16 sm:py-20 lg:py-24 bg-[#0a0a0a]">
+    <section id={id} className="py-16 sm:py-20 lg:py-24 bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -636,22 +644,22 @@ function HackathonsSection() {
           className="text-center mb-10 sm:mb-16"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-[#ff3864]">//</span> Experience
+            <span className="text-[#ff3864]">//</span> {title}
           </h2>
           <div className="w-20 sm:w-24 h-1 bg-[#ff3864] mx-auto mb-3 sm:mb-4" />
           <p className="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base px-4">
-            Cybersecurity mentorship, technical sessions, and community involvement
+            {subtitle}
           </p>
         </motion.div>
 
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
+          className={`grid grid-cols-1 gap-4 sm:gap-6 ${items.length > 1 ? 'md:grid-cols-2' : 'max-w-4xl mx-auto'}`}
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
         >
-          {experiences.map((exp, index) => (
+          {items.map((exp, index) => (
             <motion.div
               key={index}
               variants={fadeInUp}
@@ -1143,11 +1151,12 @@ function App() {
       <main>
         <HeroSection />
         <AboutSection />
+        <ExperienceSection id="experience" title="Experience" subtitle="Professional security work" items={experiences} />
         <CertificationsSection />
         <SkillsSection />
         <ProjectsSection />
-        <HackathonsSection />
         <EducationSection />
+        <ExperienceSection id="other-experiences" title="Other Experiences" subtitle="Mentorship and community involvement" items={otherExperiences} />
         <ContactSection />
       </main>
       <Footer />

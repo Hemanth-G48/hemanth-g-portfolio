@@ -56,8 +56,8 @@ The goal is a single, portable brain: one place for projects, proof of skill, an
 1. **Hero** — Animated intro with *View Projects*, *Contact Me*, and *Download Resume* CTAs
 2. **About** — Bio, TryHackMe profile card, and Core Philosophy pillars
 3. **Skills** — Categorised skill grid (Web App Security, Network Security, Offensive Security, Security Tools, Programming, ML/AI)
-4. **Projects** — Live builds including **Student Life OS (Cortex)** (a local-first productivity + Second Brain app) and **Aegis** (an AI red-teaming / LLM guardrail evaluation tool)
-5. **Experience** — GDG Core Member, IOTA Core Member, Pycon 2025, Abhisarga'26
+4. **Projects** — Guardbound (Neural Barrier Function for LLM safety) and Cortex (local-first Second Brain)
+5. **Experience** — SafeTech AI internship; **Other Experiences** — GDG / IOTA / Enigma, Pycon 2025, Abhisarga'26
 6. **Education** — B.Tech (Hons.) CSE @ IIIT Sri City
 7. **Certifications** — eLearnSecurity Junior Penetration Tester (eJPTv2)
 8. **Ongoing Research** — AI safety papers I'm reading & reviewing (e.g. robustness against multi-turn jailbreaking attacks), with view/download links
